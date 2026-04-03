@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -41,6 +42,7 @@
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
 
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -143,7 +145,7 @@
     font-size: 16px; color: var(--gray-500); max-width: 600px; margin: 0 auto;
   }
 
-  /* WHY GLEAN SECTION */
+  /* WHY GLEAN */
   .why-grid {
     display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
     margin-bottom: 40px;
@@ -257,7 +259,7 @@
   .cs-card {
     background: var(--white); border: 1px solid var(--gray-200);
     border-radius: var(--radius-lg); overflow: hidden;
-    cursor: pointer; transition: all 0.2s;
+    transition: all 0.2s;
   }
   .cs-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
   .cs-card-header {
@@ -274,20 +276,6 @@
   }
   .cs-card-body .stat:last-child { border-bottom: none; }
   .cs-card-body .stat .val { font-weight: 700; color: var(--primary); }
-  .cs-card-body .expand-btn {
-    display: block; width: 100%; margin-top: 12px;
-    padding: 10px; border: 1px solid var(--primary);
-    border-radius: 8px; background: transparent;
-    color: var(--primary); font-weight: 600; font-size: 13px;
-    cursor: pointer; transition: all 0.2s;
-  }
-  .cs-card-body .expand-btn:hover { background: var(--primary); color: white; }
-  .cs-detail {
-    display: none; background: var(--gray-50);
-    border-top: 1px solid var(--gray-200);
-    padding: 20px; font-size: 13px; color: var(--gray-600); line-height: 1.7;
-  }
-  .cs-detail.open { display: block; }
 
   /* DEPARTMENT CARDS */
   .dept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -356,12 +344,6 @@
     background: var(--primary); cursor: pointer;
     box-shadow: 0 2px 6px rgba(79,70,229,0.3);
   }
-  .roi-input-group .range-val {
-    display: flex; justify-content: space-between; margin-top: 6px;
-  }
-  .roi-input-group .range-val span {
-    font-size: 12px; color: var(--gray-400);
-  }
   .roi-input-group .current-val {
     font-size: 24px; font-weight: 800; color: var(--primary);
     margin-top: 4px;
@@ -381,6 +363,27 @@
     font-size: 12px; color: var(--gray-500); margin-top: 4px; font-weight: 500;
   }
 
+  /* COMPETITIVE TABLE */
+  .comp-table {
+    width: 100%; border-collapse: collapse;
+    background: var(--white); border-radius: var(--radius-lg);
+    overflow: hidden; border: 1px solid var(--gray-200);
+  }
+  .comp-table th {
+    background: var(--gray-50); font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    padding: 14px 16px; text-align: left; color: var(--gray-500);
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .comp-table td {
+    padding: 12px 16px; font-size: 13px; color: var(--gray-700);
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .comp-table tr:last-child td { border-bottom: none; }
+  .comp-table .check { color: var(--green); font-weight: 700; }
+  .comp-table .cross { color: var(--red); font-weight: 700; }
+  .comp-table .warn { color: var(--amber); font-weight: 700; }
+
   /* FOOTER */
   footer {
     text-align: center; padding: 40px;
@@ -388,7 +391,6 @@
     font-size: 13px; color: var(--gray-400);
   }
 
-  /* RESPONSIVE */
   @media (max-width: 768px) {
     .why-grid, .dept-grid, .cs-grid, .roi-inputs, .roi-results, .diff-grid, .why-now-grid {
       grid-template-columns: 1fr;
@@ -478,11 +480,11 @@
   <div class="why-now-grid">
     <div class="why-now-card">
       <h4>⏰ Why Now</h4>
-      <p>Cotality is pursuing a potential IPO at $12B+ valuation. CSMs were just put on retention and upsell quotas for the first time. The company is expanding into insurance, real estate, and adjacent verticals. Every hour of operational waste is under PE scrutiny — and the gap between Cotality's external AI products (CoreAI, MCP Server) and internal AI maturity is a credibility risk.</p>
+      <p>Cotality is pursuing a potential IPO at $12B+ valuation. CSMs were just put on retention and upsell quotas for the first time. The company is expanding into insurance, real estate, and adjacent verticals. Every hour of operational waste is under PE scrutiny.</p>
     </div>
     <div class="why-now-card">
       <h4>🎯 Why Anything</h4>
-      <p>Cotality's go-to-market engine runs across 7+ disconnected systems. AEs managing 60+ accounts can't meaningfully prep for every meeting. CSMs newly on quota lack the tooling to identify retention risk or upsell opportunities. Gemini Gems require manual uploads. Gong only sees call data. No single tool connects the full picture — and adding another point solution only deepens the fragmentation tax.</p>
+      <p>Cotality's go-to-market engine runs across 7+ disconnected systems. AEs managing 60+ accounts can't meaningfully prep for every meeting. CSMs newly on quota lack the tooling to identify retention risk or upsell opportunities. Adding another point solution only deepens the fragmentation tax.</p>
     </div>
   </div>
 </section>
@@ -502,7 +504,7 @@
     <div class="uc-tab" onclick="showUC('eng')">Engineering</div>
   </div>
 
-  <!-- Sales -->
+  <!-- SALES PANEL -->
   <div class="uc-panel active" id="uc-sales">
     <div class="uc-card">
       <h4>🤖 AI Account Briefing Agent</h4>
@@ -523,4 +525,497 @@
     <div class="uc-card">
       <h4>📚 Product Knowledge Instant Access</h4>
       <div class="systems">
-        <span class="sys-tag">Highspot
+        <span class="sys-tag">Highspot</span><span class="sys-tag">SharePoint</span><span class="sys-tag">Teams</span>
+      </div>
+      <div class="query-box">"What's the difference between our Climate Risk Analytics and Property 360 offerings for insurance carriers? Include pricing guidance and the latest competitive positioning."</div>
+      <div class="impact">📈 AEs entering insurance vertical get instant product acumen → faster new vertical ramp</div>
+    </div>
+    <div class="uc-card">
+      <h4>🏆 Competitive Intel Aggregator</h4>
+      <div class="systems">
+        <span class="sys-tag">Gong</span><span class="sys-tag">Highspot</span><span class="sys-tag">Web</span>
+      </div>
+      <div class="query-box">"What objections have our insurance vertical prospects raised in the last 90 days, and how have our top AEs handled them?"</div>
+      <div class="impact">📈 Scales winning behaviors across the team → higher win rates</div>
+    </div>
+    <div class="uc-card">
+      <h4>📝 RFP / Proposal Accelerator Agent</h4>
+      <div class="systems">
+        <span class="sys-tag">SharePoint</span><span class="sys-tag">Highspot</span><span class="sys-tag">Salesforce</span>
+      </div>
+      <div class="query-box">Agent pulls relevant past proposals, product specs, and account context to auto-draft proposal sections tailored to the specific opportunity.</div>
+      <div class="impact">📈 Proposal turnaround time reduced by 50%+</div>
+    </div>
+  </div>
+
+  <!-- CLIENT SUCCESS PANEL -->
+  <div class="uc-panel" id="uc-cs">
+    <div class="uc-card">
+      <h4>📋 Account Health Dashboard Agent</h4>
+      <div class="systems">
+        <span class="sys-tag">Salesforce</span><span class="sys-tag">Gong</span><span class="sys-tag">ICM</span><span class="sys-tag">Support</span>
+      </div>
+      <div class="query-box">"Show me account health for my top 20 accounts — include recent call sentiment from Gong, billing trends from ICM, open support tickets, and upcoming renewal dates from Salesforce."</div>
+      <div class="impact">📈 Proactive retention → reduced churn by 2–3 points</div>
+    </div>
+    <div class="uc-card">
+      <h4>🔄 Account Handoff Package Agent</h4>
+      <div class="systems">
+        <span class="sys-tag">Salesforce</span><span class="sys-tag">Gong</span><span class="sys-tag">Highspot</span>
+      </div>
+      <div class="query-box">Auto-generates a comprehensive handoff document including all Gong call summaries, Salesforce notes, product history, and key stakeholder mapping — no more incomplete handoffs.</div>
+      <div class="impact">📈 Eliminates manual handoff prep → onboarding time cut by 40%</div>
+    </div>
+    <div class="uc-card">
+      <h4>💡 Upsell Opportunity Identifier</h4>
+      <div class="systems">
+        <span class="sys-tag">ICM</span><span class="sys-tag">Salesforce</span><span class="sys-tag">Gong</span><span class="sys-tag">Highspot</span>
+      </div>
+      <div class="query-box">"Which of my accounts have the highest upsell potential based on current product usage, billing data, and recent conversation topics?"</div>
+      <div class="impact">📈 CSMs on quota for the first time get data-driven targeting → +25% upsell revenue per CSM</div>
+    </div>
+    <div class="uc-card">
+      <h4>🎯 Customer Meeting Prep Assistant</h4>
+      <div class="systems">
+        <span class="sys-tag">Salesforce</span><span class="sys-tag">Gong</span><span class="sys-tag">Highspot</span><span class="sys-tag">ICM</span>
+      </div>
+      <div class="query-box">"Prepare me for my QBR with HomePoint Financial — what products do they use, what have we discussed in the last 3 calls, what's their billing trend, and what new products are relevant for their use case?"</div>
+      <div class="impact">📈 Higher-quality customer interactions → improved CSAT and retention</div>
+    </div>
+  </div>
+
+  <!-- PRODUCT & MARKET PANEL -->
+  <div class="uc-panel" id="uc-product">
+    <div class="uc-card">
+      <h4>🗣️ Voice of Customer Intelligence Agent</h4>
+      <div class="systems">
+        <span class="sys-tag">Gong</span><span class="sys-tag">Salesforce</span>
+      </div>
+      <div class="query-box">"What are the top 5 feature requests and objections from insurance vertical prospects in the last quarter?"</div>
+      <div class="impact">📈 Product roadmap aligned to actual buyer needs → faster product-market fit</div>
+    </div>
+    <div class="uc-card">
+      <h4>📂 Content Discovery & Utilization Booster</h4>
+      <div class="systems">
+        <span class="sys-tag">Highspot</span><span class="sys-tag">SharePoint</span><span class="sys-tag">Teams</span>
+      </div>
+      <div class="query-box">"What enablement content exists for our real estate vertical and when was it last updated?"</div>
+      <div class="impact">📈 Content ROI increases → Highspot utilization up 40%+</div>
+    </div>
+    <div class="uc-card">
+      <h4>🌐 Market Intelligence Aggregator</h4>
+      <div class="systems">
+        <span class="sys-tag">Web</span><span class="sys-tag">Gong</span><span class="sys-tag">Salesforce</span>
+      </div>
+      <div class="query-box">"Summarize competitive dynamics in the insurance property data market based on our last 90 days of Gong calls and closed-lost analyses."</div>
+      <div class="impact">📈 Real-time competitive intelligence → sharper positioning in new verticals</div>
+    </div>
+    <div class="uc-card">
+      <h4>🔗 Pod Knowledge Distribution Agent</h4>
+      <div class="systems">
+        <span class="sys-tag">Teams</span><span class="sys-tag">Highspot</span><span class="sys-tag">SharePoint</span>
+      </div>
+      <div class="query-box">"Surface the latest product updates and persona documentation from the insurance pod to all sellers covering that vertical — regardless of where the content was published."</div>
+      <div class="impact">📈 Pod knowledge reaches the frontline automatically → no more "phone a friend"</div>
+    </div>
+  </div>
+
+  <!-- ENGINEERING PANEL -->
+  <div class="uc-panel" id="uc-eng">
+    <div class="uc-card">
+      <h4>⚡ Developer Context Engine</h4>
+      <div class="systems">
+        <span class="sys-tag">Azure</span><span class="sys-tag">GCP</span><span class="sys-tag">GitHub</span><span class="sys-tag">Confluence</span>
+      </div>
+      <div class="query-box">"Find all architecture decisions and design docs related to the CLIP data integration pipeline, including relevant PRs and Slack discussions."</div>
+      <div class="impact">📈 -30% time on knowledge retrieval → engineers ship faster on CoreAI & MCP Server</div>
+    </div>
+    <div class="uc-card">
+      <h4>🚀 New Engineer Onboarding Accelerator</h4>
+      <div class="systems">
+        <span class="sys-tag">Confluence</span><span class="sys-tag">GitHub</span><span class="sys-tag">Teams</span><span class="sys-tag">SharePoint</span>
+      </div>
+      <div class="query-box">"I just joined the Property 360 team. Show me the architecture overview, key runbooks, coding standards, and who to reach out to for each component."</div>
+      <div class="impact">📈 New engineer ramp time cut by 50% → critical for scaling globally</div>
+    </div>
+    <div class="uc-card">
+      <h4>🔧 Incident Resolution Assistant</h4>
+      <div class="systems">
+        <span class="sys-tag">Azure</span><span class="sys-tag">GCP</span><span class="sys-tag">PagerDuty</span><span class="sys-tag">Slack/Teams</span>
+      </div>
+      <div class="query-box">"We're seeing latency spikes on the CoreAI ingestion pipeline. Show me past incidents with similar symptoms, relevant runbooks, and who resolved them."</div>
+      <div class="impact">📈 Incident resolution time reduced by 25% → higher uptime for customer-facing AI products</div>
+    </div>
+    <div class="uc-card">
+      <h4>🏗️ Cross-Cloud Documentation Hub</h4>
+      <div class="systems">
+        <span class="sys-tag">Azure</span><span class="sys-tag">GCP</span><span class="sys-tag">SharePoint</span><span class="sys-tag">Teams</span>
+      </div>
+      <div class="query-box">"What are our current deployment patterns and infrastructure standards across both Azure and GCP? Include any recent changes to the CI/CD pipeline."</div>
+      <div class="impact">📈 Unified visibility across multi-cloud → eliminates duplicate work across global teams</div>
+    </div>
+  </div>
+
+  <div class="diff-grid">
+    <div class="diff-card">
+      <div class="num">90+</div>
+      <div class="lbl">Hours/Week Recovered (Sales)</div>
+    </div>
+    <div class="diff-card">
+      <div class="num">50%</div>
+      <div class="lbl">Faster Engineer Onboarding</div>
+    </div>
+    <div class="diff-card">
+      <div class="num">40%</div>
+      <div class="lbl">Faster Client Onboarding</div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="section" id="case-studies">
+  <div class="section-header">
+    <div class="label">Proof Points</div>
+    <h2>Companies Like Cotality Trust Glean</h2>
+    <p>Real results from organizations with similar complexity and scale</p>
+  </div>
+
+  <div class="cs-grid">
+    <div class="cs-card">
+      <div class="cs-card-header">
+        <div class="company">SoFi</div>
+        <div class="industry">Financial Services · 6,000 employees</div>
+      </div>
+      <div class="cs-card-body">
+        <div class="stat"><span>Initial Deployment</span><span class="val">1,000 users</span></div>
+        <div class="stat"><span>Sponsor</span><span class="val">CTO</span></div>
+        <div class="stat"><span>Focus</span><span class="val">Eng + Security + IT</span></div>
+        <div class="stat"><span>Deal Size</span><span class="val">$385K ARR</span></div>
+      </div>
+    </div>
+    <div class="cs-card">
+      <div class="cs-card-header" style="background: linear-gradient(135deg, #059669 0%, #10B981 100%);">
+        <div class="company">ConstructConnect</div>
+        <div class="industry">PropTech · Roper Technologies portfolio</div>
+      </div>
+      <div class="cs-card-body">
+        <div class="stat"><span>Initial Deployment</span><span class="val">300 users</span></div>
+        <div class="stat"><span>Sponsor</span><span class="val">CEO + CTO</span></div>
+        <div class="stat"><span>Beat</span><span class="val">6+ competitors</span></div>
+        <div class="stat"><span>Key Win Factor</span><span class="val">Built first, came back</span></div>
+      </div>
+    </div>
+    <div class="cs-card">
+      <div class="cs-card-header" style="background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%);">
+        <div class="company">NVIDIA</div>
+        <div class="industry">Technology · 30,000+ employees</div>
+      </div>
+      <div class="cs-card-body">
+        <div class="stat"><span>Prior Approach</span><span class="val">Built internally (10+ devs)</span></div>
+        <div class="stat"><span>Outcome</span><span class="val">Switched to Glean</span></div>
+        <div class="stat"><span>Quote</span><span class="val">"Best RAG architecture"</span></div>
+        <div class="stat"><span>Key Win Factor</span><span class="val">Connectors + Permissions</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPARTMENTS -->
+<section class="section" id="departments" style="background: var(--gray-50);">
+  <div class="section-header">
+    <div class="label">Department Playbooks</div>
+    <h2>Team-by-Team Impact</h2>
+    <p>Every department at Cotality is paying the fragmentation tax</p>
+  </div>
+
+  <div class="dept-grid">
+    <div class="dept-card">
+      <div class="dept-card-header">
+        <h3>💰 Strategic Sales</h3>
+        <div class="mandate">Owner: Matt Fankhauser · 15 AEs · 30+ SKUs</div>
+      </div>
+      <div class="dept-card-body">
+        <div class="dept-section">
+          <h4>Current Pain</h4>
+          <ul>
+            <li><span class="bullet red"></span>45+ min manual prep per meeting across 7 systems</li>
+            <li><span class="bullet red"></span>Gemini Gems require manual doc uploads — go stale immediately</li>
+            <li><span class="bullet red"></span>AEs managing 60+ accounts can't prep deeply for every call</li>
+          </ul>
+        </div>
+        <div class="dept-section">
+          <h4>Glean Impact</h4>
+          <ul>
+            <li><span class="bullet green"></span>Meeting prep: 45 min → under 2 min</li>
+            <li><span class="bullet green"></span>+15–25% cross-sell revenue identification</li>
+            <li><span class="bullet green"></span>New vertical ramp time cut by 50%</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="dept-card">
+      <div class="dept-card-header">
+        <h3>🤝 Client Success</h3>
+        <div class="mandate">Owner: Beau Becker · Newly on quota · Owns retention + upsell</div>
+      </div>
+      <div class="dept-card-body">
+        <div class="dept-section">
+          <h4>Current Pain</h4>
+          <ul>
+            <li><span class="bullet red"></span>CSMs "phone friends" to find product info</li>
+            <li><span class="bullet red"></span>Knowledge is 50% Highspot, 50% scattered</li>
+            <li><span class="bullet red"></span>No unified account health view across systems</li>
+          </ul>
+        </div>
+        <div class="dept-section">
+          <h4>Glean Impact</h4>
+          <ul>
+            <li><span class="bullet green"></span>+3–5 points NRR improvement</li>
+            <li><span class="bullet green"></span>Onboarding time reduced 40%</li>
+            <li><span class="bullet green"></span>CSM account coverage 2x (AI-augmented)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="dept-card">
+      <div class="dept-card-header">
+        <h3>📦 Product & Market Pods</h3>
+        <div class="mandate">Pod model: PM + Sales + Marketing + CS per vertical</div>
+      </div>
+      <div class="dept-card-body">
+        <div class="dept-section">
+          <h4>Current Pain</h4>
+          <ul>
+            <li><span class="bullet red"></span>Content lands in Highspot, Teams, or neither</li>
+            <li><span class="bullet red"></span>Voice of customer trapped in Gong — doesn't reach PMs</li>
+            <li><span class="bullet red"></span>New market entry gated by manual content distribution</li>
+          </ul>
+        </div>
+        <div class="dept-section">
+          <h4>Glean Impact</h4>
+          <ul>
+            <li><span class="bullet green"></span>Enablement content utilization +40%</li>
+            <li><span class="bullet green"></span>New vertical ramp time -50%</li>
+            <li><span class="bullet green"></span>Product feedback loop: days → hours</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="dept-card">
+      <div class="dept-card-header">
+        <h3>⚙️ Engineering</h3>
+        <div class="mandate">CTO: Matthew Kjernes · Azure + GCP · CoreAI, MCP Server, Property 360</div>
+      </div>
+      <div class="dept-card-body">
+        <div class="dept-section">
+          <h4>Current Pain</h4>
+          <ul>
+            <li><span class="bullet red"></span>Documentation scattered across multi-cloud + wikis + repos</li>
+            <li><span class="bullet red"></span>New engineers take months to ramp in a multi-product environment</li>
+            <li><span class="bullet red"></span>Engineering resources pulled into internal AI builds vs. shipping products</li>
+          </ul>
+        </div>
+        <div class="dept-section">
+          <h4>Glean Impact</h4>
+          <ul>
+            <li><span class="bullet green"></span>Developer knowledge retrieval time -30%</li>
+            <li><span class="bullet green"></span>New engineer onboarding -50%</li>
+            <li><span class="bullet green"></span>Incident resolution time -25%</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETITIVE COMPARISON -->
+<section class="section" id="competitive">
+  <div class="section-header">
+    <div class="label">Competitive Landscape</div>
+    <h2>Required Capabilities</h2>
+    <p>What must be true for Cotality's AI platform</p>
+  </div>
+
+  <table class="comp-table">
+    <thead>
+      <tr>
+        <th>Capability</th>
+        <th>Glean</th>
+        <th>Gemini</th>
+        <th>Gong AI</th>
+        <th>Copilot</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Connect 7+ systems (SFDC, Gong, Highspot, SharePoint, Teams, ICM)</td>
+        <td class="check">✅ 100+ connectors</td>
+        <td class="cross">❌ Manual uploads</td>
+        <td class="cross">❌ Gong data only</td>
+        <td class="warn">⚠️ MS stack only</td>
+      </tr>
+      <tr>
+        <td>Real-time data sync</td>
+        <td class="check">✅ Continuous</td>
+        <td class="cross">❌ Static uploads</td>
+        <td class="warn">⚠️ Call data only</td>
+        <td class="warn">⚠️ MS data only</td>
+      </tr>
+      <tr>
+        <td>Enterprise permissions</td>
+        <td class="check">✅ Mirrors source</td>
+        <td class="warn">⚠️ Per-Gem sharing</td>
+        <td class="check">✅ Within Gong</td>
+        <td class="warn">⚠️ MS-only perms</td>
+      </tr>
+      <tr>
+        <td>LLM flexibility</td>
+        <td class="check">✅ Model agnostic</td>
+        <td class="cross">❌ Gemini only</td>
+        <td class="cross">❌ Gong models</td>
+        <td class="cross">❌ GPT/MS models</td>
+      </tr>
+      <tr>
+        <td>No-code agents</td>
+        <td class="check">✅ Natural language</td>
+        <td class="cross">❌ Requires setup</td>
+        <td class="cross">❌ Limited</td>
+        <td class="warn">⚠️ Complex Studio</td>
+      </tr>
+      <tr>
+        <td>Cross-system agents</td>
+        <td class="check">✅ Multi-source</td>
+        <td class="cross">❌ Single context</td>
+        <td class="cross">❌ Call context only</td>
+        <td class="warn">⚠️ MS context only</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ROI CALCULATOR -->
+<section class="section" id="roi" style="background: var(--gray-50);">
+  <div class="section-header">
+    <div class="label">Business Case</div>
+    <h2>ROI Calculator</h2>
+    <p>Estimate the impact for Cotality based on team size and current workflows</p>
+  </div>
+
+  <div class="roi-container">
+    <div class="roi-header">
+      <h3>Cotality Productivity Impact Estimator</h3>
+      <p>Adjust the sliders to model Cotality's specific scenario</p>
+    </div>
+    <div class="roi-body">
+      <div class="roi-inputs">
+        <div class="roi-input-group">
+          <label>Number of AEs</label>
+          <input type="range" id="numAEs" min="5" max="50" value="15" oninput="calcROI()">
+          <div class="current-val" id="numAEsVal">15</div>
+        </div>
+        <div class="roi-input-group">
+          <label>Meetings per AE per week</label>
+          <input type="range" id="meetings" min="3" max="15" value="8" oninput="calcROI()">
+          <div class="current-val" id="meetingsVal">8</div>
+        </div>
+        <div class="roi-input-group">
+          <label>Number of CSMs</label>
+          <input type="range" id="numCSMs" min="5" max="50" value="20" oninput="calcROI()">
+          <div class="current-val" id="numCSMsVal">20</div>
+        </div>
+        <div class="roi-input-group">
+          <label>Number of Engineers</label>
+          <input type="range" id="numEngs" min="50" max="500" value="200" oninput="calcROI()">
+          <div class="current-val" id="numEngsVal">200</div>
+        </div>
+      </div>
+      <div class="roi-results">
+        <div class="roi-result">
+          <div class="val" id="hoursRecovered">90</div>
+          <div class="lbl">Hours/Week Recovered (Sales)</div>
+        </div>
+        <div class="roi-result">
+          <div class="val" id="annualSavings">$2.4M</div>
+          <div class="lbl">Annual Productivity Savings</div>
+        </div>
+        <div class="roi-result">
+          <div class="val" id="csmCapacity">2x</div>
+          <div class="lbl">CSM Capacity Multiplier</div>
+        </div>
+        <div class="roi-result">
+          <div class="val" id="engHours">1,200</div>
+          <div class="lbl">Eng Hours/Month Recovered</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Prepared for Alex Dorani · AE — ENT AMER West · Cotality Strategic Account</p>
+  <p style="margin-top: 8px;">Confidential — Glean Technologies, Inc. · April 2026</p>
+</footer>
+
+<script>
+  // USE CASE TAB SWITCHING
+  function showUC(tab) {
+    document.querySelectorAll('.uc-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.uc-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('uc-' + tab).classList.add('active');
+    const tabs = document.querySelectorAll('.uc-tab');
+    const tabMap = { 'sales': 0, 'cs': 1, 'product': 2, 'eng': 3 };
+    if (tabMap[tab] !== undefined) {
+      tabs[tabMap[tab]].classList.add('active');
+    }
+  }
+
+  // NAV ACTIVE STATE
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', function() {
+      document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // ROI CALCULATOR
+  function calcROI() {
+    const aes = parseInt(document.getElementById('numAEs').value);
+    const meetings = parseInt(document.getElementById('meetings').value);
+    const csms = parseInt(document.getElementById('numCSMs').value);
+    const engs = parseInt(document.getElementById('numEngs').value);
+
+    document.getElementById('numAEsVal').textContent = aes;
+    document.getElementById('meetingsVal').textContent = meetings;
+    document.getElementById('numCSMsVal').textContent = csms;
+    document.getElementById('numEngsVal').textContent = engs;
+
+    // Sales: 45 min saved per meeting × 60% reduction
+    const salesHours = Math.round(aes * meetings * 0.75 * 0.6);
+    document.getElementById('hoursRecovered').textContent = salesHours;
+
+    // Annual savings: sales hours + CSM hours + eng hours × $75/hr avg
+    const csmHours = csms * 5 * 0.4; // 5 hrs/week prep, 40% reduction
+    const engHoursWeek = engs * 3 * 0.3; // 3 hrs/week searching, 30% reduction
+    const totalWeeklyHours = salesHours + csmHours + engHoursWeek;
+    const annualSavings = totalWeeklyHours * 52 * 75;
+    document.getElementById('annualSavings').textContent = '$' + (annualSavings / 1e6).toFixed(1) + 'M';
+
+    // CSM capacity
+    const csmMultiplier = csms >= 15 ? '2x' : '1.5x';
+    document.getElementById('csmCapacity').textContent = csmMultiplier;
+
+    // Eng hours/month
+    const engMonthly = Math.round(engs * 3 * 0.3 * 4.33);
+    document.getElementById('engHours').textContent = engMonthly.toLocaleString();
+  }
+
+  // Initialize
+  calcROI();
+</script>
+
+</body>
+</html>
