@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cotality × Glean — Strategic Partnership</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --primary: #4F46E5;
+    --primary-light: #EEF2FF;
+    --primary-dark: #3730A3;
+    --accent: #7C3AED;
+    --bg: #FAFAFA;
+    --white: #FFFFFF;
+    --gray-50: #F9FAFB;
+    --gray-100: #F3F4F6;
+    --gray-200: #E5E7EB;
+    --gray-300: #D1D5DB;
+    --gray-400: #9CA3AF;
+    --gray-500: #6B7280;
+    --gray-600: #4B5563;
+    --gray-700: #374151;
+    --gray-800: #1F2937;
+    --gray-900: #111827;
+    --green: #059669;
+    --green-light: #ECFDF5;
+    --red: #DC2626;
+    --red-light: #FEF2F2;
+    --amber: #D97706;
+    --amber-light: #FFFBEB;
+    --blue-light: #EFF6FF;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+    --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+    --radius: 12px;
+    --radius-lg: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--gray-800);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 0 40px;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 12px;
+    font-weight: 700; font-size: 18px; color: var(--gray-900);
+  }
+  .nav-brand .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+  .nav-links { display: flex; gap: 8px; }
+  .nav-links a {
+    text-decoration: none; color: var(--gray-600);
+    font-size: 13px; font-weight: 500; padding: 6px 14px;
+    border-radius: 8px; transition: all 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    background: var(--primary-light); color: var(--primary);
+  }
+
+  /* HERO */
+  .hero {
+    margin-top: 64px;
+    background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 50%, #4F46E5 100%);
+    padding: 80px 40px 60px;
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(255,255,255,0.08) 0%, transparent 40%);
+  }
+  .hero-content { position: relative; max-width: 800px; margin: 0 auto; }
+  .hero-badge {
+    display: inline-block; background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px 16px; border-radius: 100px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.5px;
+    text-transform: uppercase; margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: 42px; font-weight: 800; line-height: 1.15;
+    margin-bottom: 20px; letter-spacing: -0.5px;
+  }
+  .hero p {
+    font-size: 18px; opacity: 0.9; max-width: 640px; margin: 0 auto 32px;
+    line-height: 1.7; font-weight: 300;
+  }
+  .hero-quote {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: var(--radius);
+    padding: 24px 32px;
+    max-width: 640px; margin: 0 auto;
+    font-style: italic; font-size: 15px; line-height: 1.7;
+    text-align: left;
+  }
+  .hero-quote .attr {
+    font-style: normal; font-weight: 600; font-size: 13px;
+    margin-top: 12px; opacity: 0.8;
+  }
+
+  /* SECTIONS */
+  .section {
+    max-width: 1200px; margin: 0 auto;
+    padding: 80px 40px;
+  }
+  .section-header {
+    text-align: center; margin-bottom: 48px;
+  }
+  .section-header .label {
+    display: inline-block; background: var(--primary-light);
+    color: var(--primary); font-size: 11px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 100px; margin-bottom: 12px;
+  }
+  .section-header h2 {
+    font-size: 32px; font-weight: 800; color: var(--gray-900);
+    letter-spacing: -0.3px; margin-bottom: 12px;
+  }
+  .section-header p {
+    font-size: 16px; color: var(--gray-500); max-width: 600px; margin: 0 auto;
+  }
+
+  /* WHY GLEAN SECTION */
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+    margin-bottom: 40px;
+  }
+  .why-card {
+    background: var(--white); border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg); padding: 32px;
+    transition: all 0.2s;
+  }
+  .why-card:hover { border-color: var(--primary); box-shadow: var(--shadow-md); }
+  .why-card .icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 16px;
+  }
+  .why-card .icon.red { background: var(--red-light); }
+  .why-card .icon.green { background: var(--green-light); }
+  .why-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--gray-900); }
+  .why-card p { font-size: 14px; color: var(--gray-600); line-height: 1.6; }
+  .why-card ul { list-style: none; margin-top: 12px; }
+  .why-card ul li {
+    font-size: 13px; color: var(--gray-600); padding: 6px 0;
+    border-bottom: 1px solid var(--gray-100);
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .why-card ul li:last-child { border-bottom: none; }
+  .why-card ul li::before { content: '→'; color: var(--primary); font-weight: 600; flex-shrink: 0; }
+
+  .glean-intro {
+    background: linear-gradient(135deg, var(--primary-light) 0%, #F5F3FF 100%);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg); padding: 40px;
+    text-align: center; margin-bottom: 40px;
+  }
+  .glean-intro h3 { font-size: 20px; font-weight: 700; margin-bottom: 12px; color: var(--gray-900); }
+  .glean-intro p { font-size: 15px; color: var(--gray-600); max-width: 700px; margin: 0 auto 24px; line-height: 1.7; }
+  .glean-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .glean-pill {
+    background: var(--white); border: 1px solid var(--gray-200);
+    padding: 8px 16px; border-radius: 100px;
+    font-size: 12px; font-weight: 600; color: var(--gray-700);
+  }
+
+  .why-now-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  }
+  .why-now-card {
+    background: var(--white); border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg); padding: 28px;
+  }
+  .why-now-card h4 {
+    font-size: 14px; font-weight: 700; color: var(--primary);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px;
+  }
+  .why-now-card p { font-size: 14px; color: var(--gray-600); line-height: 1.6; }
+
+  /* USE CASES */
+  .uc-tabs {
+    display: flex; gap: 8px; margin-bottom: 32px;
+    justify-content: center; flex-wrap: wrap;
+  }
+  .uc-tab {
+    padding: 10px 20px; border-radius: 100px;
+    font-size: 13px; font-weight: 600;
+    border: 1px solid var(--gray-200); background: var(--white);
+    color: var(--gray-600); cursor: pointer; transition: all 0.2s;
+  }
+  .uc-tab:hover { border-color: var(--primary); color: var(--primary); }
+  .uc-tab.active { background: var(--primary); color: white; border-color: var(--primary); }
+  .uc-panel { display: none; }
+  .uc-panel.active { display: block; }
+  .uc-card {
+    background: var(--white); border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg); padding: 28px;
+    margin-bottom: 16px; transition: all 0.2s;
+  }
+  .uc-card:hover { border-color: var(--primary); box-shadow: var(--shadow-md); }
+  .uc-card h4 { font-size: 16px; font-weight: 700; color: var(--gray-900); margin-bottom: 8px; }
+  .uc-card .systems {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px;
+  }
+  .uc-card .sys-tag {
+    background: var(--primary-light); color: var(--primary);
+    font-size: 11px; font-weight: 600; padding: 3px 10px;
+    border-radius: 100px;
+  }
+  .uc-card .query-box {
+    background: var(--gray-50); border: 1px solid var(--gray-200);
+    border-radius: 8px; padding: 14px 18px;
+    font-size: 13px; color: var(--gray-700); font-style: italic;
+    margin-bottom: 12px; line-height: 1.6;
+  }
+  .uc-card .impact {
+    font-size: 13px; color: var(--green); font-weight: 600;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .diff-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    margin-top: 40px;
+  }
+  .diff-card {
+    background: var(--white); border: 1px solid var(--gray-200);
+    border-radius: var(--radius); padding: 24px; text-align: center;
+  }
+  .diff-card .num { font-size: 28px; font-weight: 800; color: var(--primary); }
+  .diff-card .lbl { font-size: 12px; color: var(--gray-500); font-weight: 500; margin-top: 4px; }
+
+  /* CASE STUDIES */
+  .cs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .cs-card {
+    background: var(--white); border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg); overflow: hidden;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .cs-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+  .cs-card-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    padding: 24px; color: white;
+  }
+  .cs-card-header .company { font-size: 18px; font-weight: 700; }
+  .cs-card-header .industry { font-size: 12px; opacity: 0.8; margin-top: 4px; }
+  .cs-card-body { padding: 20px; }
+  .cs-card-body .stat {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0; border-bottom: 1px solid var(--gray-100);
+    font-size: 13px;
+  }
+  .cs-card-body .stat:last-child { border-bottom: none; }
+  .cs-card-body .stat .val { font-weight: 700; color: var(--primary); }
+  .cs-card-body .expand-btn {
+    display: block; width: 100%; margin-top: 12px;
+    padding: 10px; border: 1px solid var(--primary);
+    border-radius: 8px; background: transparent;
+    color: var(--primary); font-weight: 600; font-size: 13px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .cs-card-body .expand-btn:hover { background: var(--primary); color: white; }
+  .cs-detail {
+    display: none; background: var(--gray-50);
+    border-top: 1px solid var(--gray-200);
+    padding: 20px; font-size: 13px; color: var(--gray-600); line-height: 1.7;
+  }
+  .cs-detail.open { display: block; }
+
+  /* DEPARTMENT CARDS */
+  .dept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .dept-card {
+    background: var(--white); border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg); overflow: hidden;
+    transition: all 0.2s;
+  }
+  .dept-card:hover { box-shadow: var(--shadow-lg); }
+  .dept-card-header {
+    padding: 24px 28px 16px;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .dept-card-header h3 { font-size: 18px; font-weight: 700; color: var(--gray-900); }
+  .dept-card-header .mandate {
+    font-size: 13px; color: var(--primary); font-weight: 500; margin-top: 4px;
+  }
+  .dept-card-body { padding: 20px 28px 28px; }
+  .dept-section { margin-bottom: 20px; }
+  .dept-section:last-child { margin-bottom: 0; }
+  .dept-section h4 {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.8px; color: var(--gray-400); margin-bottom: 10px;
+  }
+  .dept-section ul { list-style: none; }
+  .dept-section ul li {
+    font-size: 13px; color: var(--gray-700); padding: 5px 0;
+    display: flex; align-items: flex-start; gap: 8px; line-height: 1.5;
+  }
+  .dept-section ul li .bullet {
+    flex-shrink: 0; width: 6px; height: 6px; border-radius: 50%;
+    margin-top: 7px;
+  }
+  .bullet.green { background: var(--green); }
+  .bullet.red { background: var(--red); }
+  .bullet.blue { background: var(--primary); }
+
+  /* ROI CALCULATOR */
+  .roi-container {
+    background: var(--white); border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg); overflow: hidden;
+  }
+  .roi-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    padding: 32px 40px; color: white;
+  }
+  .roi-header h3 { font-size: 22px; font-weight: 700; }
+  .roi-header p { font-size: 14px; opacity: 0.85; margin-top: 6px; }
+  .roi-body { padding: 40px; }
+  .roi-inputs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+    margin-bottom: 40px;
+  }
+  .roi-input-group label {
+    display: block; font-size: 13px; font-weight: 600;
+    color: var(--gray-700); margin-bottom: 8px;
+  }
+  .roi-input-group input[type="range"] {
+    width: 100%; height: 6px; border-radius: 3px;
+    -webkit-appearance: none; appearance: none;
+    background: var(--gray-200); outline: none;
+  }
+  .roi-input-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--primary); cursor: pointer;
+    box-shadow: 0 2px 6px rgba(79,70,229,0.3);
+  }
+  .roi-input-group .range-val {
+    display: flex; justify-content: space-between; margin-top: 6px;
+  }
+  .roi-input-group .range-val span {
+    font-size: 12px; color: var(--gray-400);
+  }
+  .roi-input-group .current-val {
+    font-size: 24px; font-weight: 800; color: var(--primary);
+    margin-top: 4px;
+  }
+  .roi-results {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    padding-top: 32px; border-top: 1px solid var(--gray-200);
+  }
+  .roi-result {
+    text-align: center; padding: 20px;
+    background: var(--gray-50); border-radius: var(--radius);
+  }
+  .roi-result .val {
+    font-size: 28px; font-weight: 800; color: var(--primary);
+  }
+  .roi-result .lbl {
+    font-size: 12px; color: var(--gray-500); margin-top: 4px; font-weight: 500;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 40px;
+    border-top: 1px solid var(--gray-200);
+    font-size: 13px; color: var(--gray-400);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .why-grid, .dept-grid, .cs-grid, .roi-inputs, .roi-results, .diff-grid, .why-now-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero h1 { font-size: 28px; }
+    .section { padding: 48px 20px; }
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand"><span class="dot"></span> Cotality × Glean</div>
+  <div class="nav-links">
+    <a href="#strategic" class="active">Strategy</a>
+    <a href="#why-glean">Why Glean</a>
+    <a href="#use-cases">Use Cases</a>
+    <a href="#case-studies">Case Studies</a>
+    <a href="#departments">Departments</a>
+    <a href="#roi">ROI</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="strategic">
+  <div class="hero-content">
+    <div class="hero-badge">Strategic Partnership Opportunity</div>
+    <h1>Accelerate Revenue, Retention & AI Transformation at Cotality</h1>
+    <p>Cotality's 5,000+ employees manage 30+ product SKUs across 7+ siloed systems. Glean unifies knowledge, eliminates the AI fragmentation tax, and turns every seller and CSM into a top performer.</p>
+    <div class="hero-quote">
+      "I'm sure there's more efficient ways to do what we're doing now… I've probably been the largest driver of AI for sales teams across Cotality."
+      <div class="attr">— Matt Fankhauser, Senior Director of Sales, Strategic Accounts</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY GLEAN -->
+<section class="section" id="why-glean">
+  <div class="section-header">
+    <div class="label">Why Glean</div>
+    <h2>The Core Problem & Glean Fit</h2>
+    <p>Cotality doesn't have an AI adoption problem — it has an AI fragmentation problem.</p>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="icon red">🔴</div>
+      <h3>Current Challenges</h3>
+      <ul>
+        <li>AEs spend 45+ min per meeting prepping across Salesforce, Gong, Highspot, ICM, Gemini, SharePoint & Teams</li>
+        <li>Gemini requires manual document uploads that go stale immediately — no real-time sync</li>
+        <li>CSMs "phone friends" to find product info — knowledge is 50% in Highspot, 50% scattered</li>
+        <li>Gong AI only knows call context — can't pull product, billing, or enablement data</li>
+        <li>30+ product SKUs across lending, insurance & real estate with no unified knowledge layer</li>
+      </ul>
+    </div>
+    <div class="why-card">
+      <div class="icon green">🟢</div>
+      <h3>How Glean Solves This</h3>
+      <ul>
+        <li>Connects all 7+ systems (Salesforce, Gong, Highspot, SharePoint, Teams, ICM) into one context layer</li>
+        <li>Real-time data sync — no manual uploads, always current</li>
+        <li>AI-generated account briefings in under 2 minutes, not 45</li>
+        <li>Cross-system agents that span CRM, calls, enablement & billing simultaneously</li>
+        <li>Enterprise-grade permissions — mirrors existing access controls</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="glean-intro">
+    <h3>What is Glean?</h3>
+    <p>Glean is the Work AI platform that connects to all your enterprise applications, understands your company's language and context, and delivers AI-powered search, assistants, and agents — all with enterprise-grade security and permissions.</p>
+    <div class="glean-pills">
+      <span class="glean-pill">100+ Connectors</span>
+      <span class="glean-pill">Permissions-Aware</span>
+      <span class="glean-pill">Model Agnostic</span>
+      <span class="glean-pill">Knowledge Graph</span>
+      <span class="glean-pill">MCP Support</span>
+      <span class="glean-pill">3rd Party Actions</span>
+      <span class="glean-pill">No-Code Agent Builder</span>
+    </div>
+  </div>
+
+  <div class="why-now-grid">
+    <div class="why-now-card">
+      <h4>⏰ Why Now</h4>
+      <p>Cotality is pursuing a potential IPO at $12B+ valuation. CSMs were just put on retention and upsell quotas for the first time. The company is expanding into insurance, real estate, and adjacent verticals. Every hour of operational waste is under PE scrutiny — and the gap between Cotality's external AI products (CoreAI, MCP Server) and internal AI maturity is a credibility risk.</p>
+    </div>
+    <div class="why-now-card">
+      <h4>🎯 Why Anything</h4>
+      <p>Cotality's go-to-market engine runs across 7+ disconnected systems. AEs managing 60+ accounts can't meaningfully prep for every meeting. CSMs newly on quota lack the tooling to identify retention risk or upsell opportunities. Gemini Gems require manual uploads. Gong only sees call data. No single tool connects the full picture — and adding another point solution only deepens the fragmentation tax.</p>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section class="section" id="use-cases" style="background: var(--gray-50);">
+  <div class="section-header">
+    <div class="label">Use Cases</div>
+    <h2>Glean Assistant & Agents for Cotality</h2>
+    <p>High-ROI workflows that span multiple systems and deliver measurable impact</p>
+  </div>
+
+  <div class="uc-tabs">
+    <div class="uc-tab active" onclick="showUC('sales')">Strategic Sales</div>
+    <div class="uc-tab" onclick="showUC('cs')">Client Success</div>
+    <div class="uc-tab" onclick="showUC('product')">Product & Market</div>
+    <div class="uc-tab" onclick="showUC('eng')">Engineering</div>
+  </div>
+
+  <!-- Sales -->
+  <div class="uc-panel active" id="uc-sales">
+    <div class="uc-card">
+      <h4>🤖 AI Account Briefing Agent</h4>
+      <div class="systems">
+        <span class="sys-tag">Salesforce</span><span class="sys-tag">Gong</span><span class="sys-tag">Highspot</span><span class="sys-tag">ICM</span>
+      </div>
+      <div class="query-box">"Give me a full account briefing for First National Bank — include last 3 Gong call summaries, current pipeline in Salesforce, billing trends from ICM, and relevant product materials from Highspot."</div>
+      <div class="impact">📈 Eliminates 45+ min of manual prep per meeting → ~90 hrs/week recovered across 15 AEs</div>
+    </div>
+    <div class="uc-card">
+      <h4>📊 Cross-Sell / Upsell Signal Detection Agent</h4>
+      <div class="systems">
+        <span class="sys-tag">Salesforce</span><span class="sys-tag">ICM</span><span class="sys-tag">Gong</span>
+      </div>
+      <div class="query-box">"Which of my accounts are using fewer than 3 product lines and have expressed interest in additional capabilities on recent Gong calls?"</div>
+      <div class="impact">📈 +15–25% cross-sell revenue through systematic signal identification</div>
+    </div>
+    <div class="uc-card">
+      <h4>📚 Product Knowledge Instant Access</h4>
+      <div class="systems">
+        <span class="sys-tag">Highspot
